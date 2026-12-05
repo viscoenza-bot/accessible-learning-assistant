@@ -224,6 +224,9 @@ export default function App() {
       </main>
 
       <footer className="site-footer">
+        <p className="made-with-love">
+          Made with love by Enza <span aria-hidden="true">♥</span>
+        </p>
         <p>
           AI-Powered Accessible Learning Assistant · Prototype by Enza Visco · Made for Deaf, hard-of-hearing and signing students, and useful for every student.
         </p>

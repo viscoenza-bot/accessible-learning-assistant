@@ -69,10 +69,10 @@ export default function NotesInput({ notes, setNotes, sourceName, setSourceName,
           <div className="upload-box">
             <UploadIcon />
             <label htmlFor="file-input" className="upload-label">
-              Upload a file <span className="hint-inline">(PDF, Word .docx, or .txt)</span>
+              Upload a file <span className="hint-inline">(PDF, Word .docx, PowerPoint .pptx, or .txt)</span>
             </label>
             <input id="file-input" ref={fileRef} type="file" accept={ACCEPTED} onChange={handleFile} aria-describedby="file-help file-error" disabled={busy} />
-            <p id="file-help" className="hint">PDFs must contain real text. Scanned pictures of pages will not work yet.</p>
+            <p id="file-help" className="hint">PDFs must contain real text. Scanned pictures of pages will not work yet. For PowerPoint, the text and speaker notes on each slide are used.</p>
           </div>
           <div className="or" aria-hidden="true">or</div>
           <div className="sample-box">

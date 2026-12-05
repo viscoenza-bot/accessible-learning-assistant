@@ -100,7 +100,12 @@ Short survey (1 = strongly disagree, 5 = strongly agree):
 |---|---|---|---|---|---|---|---|
 | | | | | | | | |
 
-## F. Server-side validation tests (done during development)
+## F. File upload tests (done during development)
+- PDF with real text: text read correctly.
+- Word (.docx): text read correctly.
+- PowerPoint (.pptx) with 3 slides and speaker notes: slide titles, bullets and speaker notes read in slide order; 0 axe violations after upload.
+
+## G. Server-side validation tests (done during development)
 
 Using a mock Gemini server:
 - A made-up source ID (`S999`) was **removed**; a real one (`S1`) was kept.

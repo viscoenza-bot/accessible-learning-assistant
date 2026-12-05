@@ -4,7 +4,7 @@
 
 A web app that turns class notes into clear, visual study tools. It is designed for Deaf, hard-of-hearing and signing students (many of whom use ASL as a first language and English as a second), and it is useful for any college student.
 
-Students upload a **PDF** or **Word (.docx)** file, or paste their notes. Google's Gemini AI then makes:
+Students upload a **PDF**, **Word (.docx)** or **PowerPoint (.pptx)** file, or paste their notes. For PowerPoint, the text and speaker notes on every slide are used. Google's Gemini AI then makes:
 
 | Study tool | What it does |
 |---|---|
@@ -84,7 +84,7 @@ Browser (React + Vite)                       Server (Node + Express)            
 └──────────────────────────────┘            └─────────────────────────┘        └─────────┘
 ```
 
-1. **Text extraction happens in the browser.** PDF.js reads PDFs and Mammoth.js reads Word files. The student can check and edit the text before anything is sent.
+1. **Text extraction happens in the browser.** PDF.js reads PDFs, Mammoth.js reads Word files, and JSZip reads PowerPoint slides and speaker notes. The student can check and edit the text before anything is sent.
 2. **Sectioning.** Notes are split into numbered sections of about 25–140 words (`src/lib/sections.js`).
 3. **Privacy consent.** The student must check *"I understand. Send my notes to Google's AI"* before anything is sent.
 4. **The server** (`server/index.js`) receives the sections, adds the secret API key, and calls Gemini (`server/gemini.js`). The prompt tells the AI to use **only** the notes, to cite section IDs for every item, to keep key terms, and to avoid idioms.
@@ -101,7 +101,7 @@ src/
   styles.css        All styles, high-contrast theme, spacing, reduced motion
   sampleData.js     Sample notes + hand-made demo results
   lib/
-    extract.js      PDF.js + Mammoth.js text extraction
+    extract.js      PDF.js, Mammoth.js and JSZip (PowerPoint) text extraction
     sections.js     Splits notes into S1, S2, … sections
     settings.js     Display settings (text size, contrast, spacing, motion)
     storage.js      Optional "Save on this device" (browser localStorage)
@@ -156,11 +156,12 @@ The app aims to meet **WCAG 2.2 Level AA**. See **[docs/ACCESSIBILITY.md](docs/A
 ## 5. Limits of this prototype
 
 - PDFs must contain real text; scanned images are not supported (no OCR).
-- Old `.doc` Word files are not supported (save as `.docx`).
+- Old `.doc` Word and `.ppt` PowerPoint files are not supported (save as `.docx` / `.pptx`).
+- Text inside pictures on slides is not read.
 - About 20 pages of notes at most per request.
 - AI output can still contain mistakes. This is why every item links to its source.
 - Saved study sets stay in one browser on one device.
 
 ## 6. Technologies
 
-React 18 + Vite · Node.js + Express · Google Gemini API (`gemini-flash-lite-latest` by default (3 requests run in parallel for speed), with automatic retry and backup models) · PDF.js · Mammoth.js · Mermaid.js · Tested with axe-core and Playwright
+React 18 + Vite · Node.js + Express · Google Gemini API (`gemini-flash-lite-latest` by default (3 requests run in parallel for speed), with automatic retry and backup models) · PDF.js · Mammoth.js · JSZip · Mermaid.js · Tested with axe-core and Playwright
