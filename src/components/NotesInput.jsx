@@ -142,7 +142,7 @@ export default function NotesInput({ notes, setNotes, sourceName, setSourceName,
         <div className="privacy-box" id="privacy-info">
           <LockIcon />
           <ul>
-            <li>Your notes will be sent to <strong>Google's Gemini AI</strong> to make your study tools.</li>
+            <li>Your notes will be sent to <strong>Google's Gemini AI</strong> to make your study tools. Google's terms apply to what you send.</li>
             <li>This app does <strong>not</strong> save your notes, unless you choose "Save on this device" later.</li>
             <li>Please remove private personal information (names, ID numbers, health information) before you continue.</li>
           </ul>

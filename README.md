@@ -22,7 +22,7 @@ Students upload a **PDF** or **Word (.docx)** file, or paste their notes. Google
 
 ## 1. Run it on a Mac (step by step)
 
-You need **Node.js** (version 18.18 or newer). You do **not** need Python.
+You need **Node.js** (version 22.12 or newer). You do **not** need Python.
 
 1. **Install Node.js.** Go to **nodejs.org**, download the **LTS** version (macOS Installer, `.pkg`), and install it with the default options.
 2. **Unzip** the project folder (double-click the `.zip` file).
@@ -46,6 +46,9 @@ You need **Node.js** (version 18.18 or newer). You do **not** need Python.
 To stop the app, click in the terminal and press **Control + C**.
 
 **No key yet, or no internet?** Click **"Or see a demo with pre-made results"**. Demo mode needs no AI and no internet, which makes it a good backup for a live presentation.
+
+### Put it online so anyone can use it
+See **[docs/DEPLOY.md](docs/DEPLOY.md)** for step-by-step, free instructions using GitHub + Render. The public version limits each visitor to 10 study sets per hour, to protect your free AI quota.
 
 ### Optional: one-server mode
 ```
@@ -116,6 +119,7 @@ docs/
   ACCESSIBILITY.md  Accessibility decisions mapped to WCAG 2.2
   TESTING.md        Test plan, results so far, and logs to fill in
   PRESENTATION.md   10-minute presentation outline and demo script
+  DEPLOY.md         How to put the app online for free (GitHub + Render)
 ```
 
 ---
@@ -124,6 +128,7 @@ docs/
 
 - Students are told **before** uploading that notes go to Google's Gemini AI, and must agree with a checkbox.
 - The API key is stored only in `.env` on the server. It is never sent to the browser. `.env` is listed in `.gitignore`.
+- When the app is public, each visitor can make 10 study sets per hour, so one person cannot use up the shared free AI quota.
 - The server does **not** log or store notes. Error logs contain only the error, never the notes.
 - Notes are saved **only** if the student clicks **Save on this device**, and then only in that browser's local storage. Students can delete saved sets at any time.
 - Students are reminded to remove private personal information before sending.
@@ -158,4 +163,4 @@ The app aims to meet **WCAG 2.2 Level AA**. See **[docs/ACCESSIBILITY.md](docs/A
 
 ## 6. Technologies
 
-React 18 + Vite · Node.js + Express · Google Gemini API (`gemini-flash-latest` by default, with automatic retry and backup models) · PDF.js · Mammoth.js · Mermaid.js · Tested with axe-core and Playwright
+React 18 + Vite · Node.js + Express · Google Gemini API (`gemini-flash-lite-latest` by default (3 requests run in parallel for speed), with automatic retry and backup models) · PDF.js · Mammoth.js · Mermaid.js · Tested with axe-core and Playwright
