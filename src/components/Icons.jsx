@@ -51,6 +51,13 @@ export const AlertIcon = () => (
 export const LogoIcon = () => (
   <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
     <rect width="40" height="40" rx="10" fill="var(--brand)" />
-    <path d="M10 13h20M10 20h14M10 27h9" stroke="var(--on-brand)" strokeWidth="3.5" strokeLinecap="round" />
+    <g fill="var(--on-brand)">
+      <circle cx="20" cy="12" r="5.5" />
+      <circle cx="27.6" cy="17.5" r="5.5" />
+      <circle cx="24.7" cy="26.5" r="5.5" />
+      <circle cx="15.3" cy="26.5" r="5.5" />
+      <circle cx="12.4" cy="17.5" r="5.5" />
+    </g>
+    <circle cx="20" cy="20" r="4.5" fill="#ffd27a" stroke="var(--brand)" strokeWidth="1" />
   </svg>
 );

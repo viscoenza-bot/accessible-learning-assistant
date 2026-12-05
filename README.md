@@ -1,8 +1,11 @@
-# AI-Powered Accessible Learning Assistant
+# NoteBloom 🌸
+### AI-Powered Accessible Learning Assistant
+
+*Watch your notes bloom into study tools.*
 
 **Prototype by Enza Visco · AHC 695 Final Project · December 2026**
 
-A web app that turns class notes into clear, visual study tools. It is designed for Deaf, hard-of-hearing and signing students (many of whom use ASL as a first language and English as a second), and it is useful for any college student.
+NoteBloom is a web app that turns class notes into clear, visual study tools. It is designed for Deaf, hard-of-hearing and signing students (many of whom use ASL as a first language and English as a second), and it is useful for any college student.
 
 Students upload a **PDF**, **Word (.docx)** or **PowerPoint (.pptx)** file, or paste their notes. For PowerPoint, the text and speaker notes on every slide are used. Google's Gemini AI then makes:
 

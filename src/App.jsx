@@ -225,7 +225,7 @@ export default function App() {
         <p className="made-with-love">
           Made with love by Enza <span aria-hidden="true">♥</span>
         </p>
-        <p>AI can make mistakes: always check items against your notes.</p>
+        <p>NoteBloom: AI-Powered Accessible Learning Assistant · AI can make mistakes: always check items against your notes.</p>
       </footer>
     </SourceContext.Provider>
   );

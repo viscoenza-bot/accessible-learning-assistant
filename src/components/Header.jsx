@@ -35,9 +35,9 @@ export default function Header({ settings, onChange, onHome }) {
         >
           <LogoIcon />
           <span>
-            <span className="app-name">Accessible Learning Assistant</span>
+            <span className="app-name">NoteBloom</span>
             <span className="visually-hidden">, go to home page</span>
-            <span className="tagline">Clear, visual study tools from your class notes</span>
+            <span className="tagline">Watch your notes bloom into study tools</span>
           </span>
         </a>
         <button
