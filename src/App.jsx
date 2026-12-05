@@ -72,8 +72,6 @@ export default function App() {
 
   function handleDemo() {
     setError('');
-    setNotes(SAMPLE_NOTES);
-    setSourceName(SAMPLE_NAME);
     setStudy({ sections: splitIntoSections(SAMPLE_NOTES), result: SAMPLE_RESULT, readingLevel: 'standard', isDemo: true, sourceName: SAMPLE_NAME });
     setHighlight(null);
     setSaveMessage('');
@@ -227,10 +225,7 @@ export default function App() {
         <p className="made-with-love">
           Made with love by Enza <span aria-hidden="true">♥</span>
         </p>
-        <p>
-          AI-Powered Accessible Learning Assistant · Prototype by Enza Visco · Made for Deaf, hard-of-hearing and signing students, and useful for every student.
-        </p>
-        <p>This app does not translate into ASL. AI can make mistakes: always check items against your notes.</p>
+        <p>AI can make mistakes: always check items against your notes.</p>
       </footer>
     </SourceContext.Provider>
   );

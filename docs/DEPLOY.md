@@ -58,7 +58,7 @@ Check: your GitHub page should show the folders `docs`, `server`, `src` and the 
 7. Click **Create Web Service** (or **Deploy**).
 8. Wait for the log to say **"Your service is live"** (3–5 minutes). Your link is at the top of the page, like `https://accessible-learning-assistant.onrender.com`.
 
-**Test it:** open the link, click **Use sample biology notes**, tick the box, then **Make my study tools**.
+**Test it:** open the link, upload or paste some notes, tick the privacy box, then click **Make my study tools**. (Or click the demo link to check the page loads.)
 
 ---
 

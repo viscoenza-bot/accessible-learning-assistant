@@ -1,7 +1,6 @@
 import { useRef, useState } from 'react';
 import { ACCEPTED, extractTextFromFile } from '../lib/extract.js';
 import { MAX_NOTE_CHARS } from '../lib/sections.js';
-import { SAMPLE_NAME, SAMPLE_NOTES } from '../sampleData.js';
 import { AlertIcon, LockIcon, UploadIcon } from './Icons.jsx';
 import { LEVELS } from '../lib/levels.js';
 
@@ -34,14 +33,6 @@ export default function NotesInput({ notes, setNotes, sourceName, setSourceName,
     }
   }
 
-  function useSample() {
-    setNotes(SAMPLE_NOTES);
-    setSourceName(SAMPLE_NAME);
-    setFileError('');
-    setFileStatus('Sample biology notes added below.');
-    setErrors((x) => ({ ...x, notes: undefined }));
-  }
-
   function submit(e) {
     e.preventDefault();
     const next = {};
@@ -65,22 +56,13 @@ export default function NotesInput({ notes, setNotes, sourceName, setSourceName,
           <span className="step-num" aria-hidden="true">1</span> Add your notes
         </h2>
 
-        <div className="upload-row">
-          <div className="upload-box">
-            <UploadIcon />
-            <label htmlFor="file-input" className="upload-label">
-              Upload a file <span className="hint-inline">(PDF, Word .docx, PowerPoint .pptx, or .txt)</span>
-            </label>
-            <input id="file-input" ref={fileRef} type="file" accept={ACCEPTED} onChange={handleFile} aria-describedby="file-help file-error" disabled={busy} />
-            <p id="file-help" className="hint">PDFs must contain real text. Scanned pictures of pages will not work yet. For PowerPoint, the text and speaker notes on each slide are used.</p>
-          </div>
-          <div className="or" aria-hidden="true">or</div>
-          <div className="sample-box">
-            <p>No notes with you?</p>
-            <button type="button" className="btn btn-secondary" onClick={useSample} disabled={busy}>
-              Use sample biology notes
-            </button>
-          </div>
+        <div className="upload-box">
+          <UploadIcon />
+          <label htmlFor="file-input" className="upload-label">
+            Upload a file <span className="hint-inline">(PDF, Word .docx, PowerPoint .pptx, or .txt)</span>
+          </label>
+          <input id="file-input" ref={fileRef} type="file" accept={ACCEPTED} onChange={handleFile} aria-describedby="file-help file-error" disabled={busy} />
+          <p id="file-help" className="hint">PDFs must contain real text. Scanned pictures of pages will not work yet. For PowerPoint, the text and speaker notes on each slide are used.</p>
         </div>
 
         <p className="status-text" role="status" aria-live="polite">{fileStatus}</p>
@@ -141,11 +123,9 @@ export default function NotesInput({ notes, setNotes, sourceName, setSourceName,
         </h2>
         <div className="privacy-box" id="privacy-info">
           <LockIcon />
-          <ul>
-            <li>Your notes will be sent to <strong>Google's Gemini AI</strong> to make your study tools. Google's terms apply to what you send.</li>
-            <li>This app does <strong>not</strong> save your notes, unless you choose "Save on this device" later.</li>
-            <li>Please remove private personal information (names, ID numbers, health information) before you continue.</li>
-          </ul>
+          <p>
+            Your notes go to <strong>Google's Gemini AI</strong>. Nothing is saved unless you choose to. Remove private info (names, IDs, health details) first.
+          </p>
         </div>
         <label className="check consent">
           <input
